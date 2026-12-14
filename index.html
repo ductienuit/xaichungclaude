@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nội quy dùng chung Claude Max</title>
+  <meta name="description" content="Hướng dẫn và cam kết nội quy dùng chung tài khoản Claude Max." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1f1e1d;
+      --muted: #6b665f;
+      --accent: #d97757;
+      --accent-hover: #c56242;
+      --accent-soft: #fbece5;
+      --border: #e7e2da;
+      --border-strong: #d6cfc4;
+      --success-bg: #eef7f1;
+      --success-text: #1e6b3a;
+      --success-border: #b7dfc4;
+      --warn-bg: #fff3ec;
+      --warn-text: #b4421e;
+      --warn-border: #f6cdb9;
+      --guide-bg: #f8f6f2;
+      --code-bg: #f0ebe3;
+      --shadow: 0 1px 2px rgba(31,30,29,.04), 0 12px 32px rgba(31,30,29,.06);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --card: #211f1c;
+        --text: #efebe5;
+        --muted: #a49e95;
+        --accent-soft: #3a261d;
+        --border: #34312c;
+        --border-strong: #46423b;
+        --success-bg: #17271d;
+        --success-text: #7fd39c;
+        --success-border: #2d5a3c;
+        --warn-bg: #33201a;
+        --warn-text: #f2a283;
+        --warn-border: #5a3324;
+        --guide-bg: #1b1a17;
+        --code-bg: #2f2c27;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(217,119,87,.16), transparent 60%),
+        radial-gradient(900px 400px at 110% 0%, rgba(217,119,87,.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 28px; }
+    .logo {
+      width: 56px; height: 56px; margin: 0 auto 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e08a6b, #c56242);
+      display: grid; place-items: center;
+      box-shadow: 0 8px 24px rgba(217,119,87,.35);
+    }
+    .logo svg { width: 30px; height: 30px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 5px 12px; border-radius: 99px; margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; margin: 0 0 10px; font-weight: 800; letter-spacing: -.02em; }
+    .subtitle { color: var(--muted); font-size: 1rem; line-height: 1.6; margin: 0 auto; max-width: 560px; }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 560px) { .card { padding: 20px 16px; } body { padding-top: 28px; } }
+
+    /* Progress */
+    .progress-head { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+    .progress-head b { color: var(--text); }
+    .progress { height: 8px; background: var(--code-bg); border-radius: 99px; overflow: hidden; margin-bottom: 26px; }
+    .progress > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #e08a6b, var(--accent)); border-radius: 99px; transition: width .35s ease; }
+
+    /* Input */
+    .input-group { margin-bottom: 24px; }
+    .field-label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 8px; }
+    .field-hint { font-size: .82rem; color: var(--muted); margin-top: 8px; }
+    .field-hint code { font-weight: 600; }
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font: inherit; font-size: 1rem;
+      background: var(--card); color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(217,119,87,.18); }
+
+    /* Rules */
+    .rules-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; }
+    .rule-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      transition: border-color .2s, background .2s, box-shadow .2s;
+      overflow: hidden;
+    }
+    .rule-item.done { border-color: var(--success-border); background: linear-gradient(0deg, transparent, var(--success-bg) 120%); }
+    .rule-head { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; cursor: pointer; }
+    .rule-head:hover .check { border-color: var(--accent); }
+    .rule-head input { position: absolute; opacity: 0; pointer-events: none; }
+    .check {
+      flex-shrink: 0; width: 26px; height: 26px; margin-top: 1px;
+      border: 2px solid var(--border-strong); border-radius: 8px;
+      display: grid; place-items: center;
+      transition: all .2s;
+    }
+    .check svg { width: 15px; height: 15px; stroke: #fff; stroke-width: 3; fill: none; opacity: 0; transform: scale(.5); transition: all .2s; }
+    .rule-head input:checked + .check { background: var(--success-text); border-color: var(--success-text); }
+    .rule-head input:checked + .check svg { opacity: 1; transform: scale(1); }
+    .rule-head input:focus-visible + .check { box-shadow: 0 0 0 4px rgba(217,119,87,.25); }
+    .rule-text { font-size: .95rem; line-height: 1.6; }
+    .rule-title { display: block; font-weight: 700; margin-bottom: 2px; }
+    .rule-num { color: var(--accent); margin-right: 4px; }
+    code {
+      background: var(--code-bg);
+      padding: 2px 7px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em;
+      white-space: nowrap;
+    }
+    .rule-body { padding: 0 18px 18px 58px; }
+    @media (max-width: 560px) { .rule-body { padding: 0 14px 16px; } }
+
+    .highlight-warn {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 12px 14px;
+      background: var(--warn-bg); color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      font-size: .88rem; font-weight: 500; line-height: 1.55;
+    }
+    .model-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--guide-bg); }
+    .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .chip.ok .dot { background: #2f9e5b; }
+    .chip.mid .dot { background: #3b82f6; }
+    .chip.no .dot { background: #e0533a; }
+    .chip.no { text-decoration: line-through; text-decoration-color: rgba(224,83,58,.6); }
+
+    /* Visual guide */
+    .guide { background: var(--guide-bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .guide-title { font-weight: 700; font-size: .9rem; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+    .steps { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
+    .steps::-webkit-scrollbar { display: none; }
+    .step-btn {
+      flex: 1 0 auto;
+      display: flex; align-items: center; gap: 8px;
+      font: inherit; font-size: .84rem; font-weight: 600;
+      color: var(--muted); background: var(--card);
+      border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 8px 12px; cursor: pointer; transition: all .2s;
+    }
+    .step-btn .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; background: var(--code-bg); color: var(--text); transition: all .2s; }
+    .step-btn[aria-selected="true"] { color: var(--text); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(217,119,87,.14); }
+    .step-btn[aria-selected="true"] .n { background: var(--accent); color: #fff; }
+
+    .shot {
+      position: relative; border-radius: 12px; overflow: hidden;
+      background: #0f0f0f; border: 1px solid #000;
+      cursor: zoom-in; aspect-ratio: 2130 / 1048;
+    }
+    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .shot .dim { position: absolute; inset: 0; pointer-events: none; transition: opacity .3s; }
+    .hotspot {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-weight: 800; font-size: .85rem;
+      display: grid; place-items: center; border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,.4);
+      cursor: pointer; transition: transform .2s, opacity .2s; opacity: .55; padding: 0; font-family: inherit;
+    }
+    .hotspot.active { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    .hotspot.active::after {
+      content: ""; position: absolute; inset: -8px; border-radius: 50%;
+      border: 2px solid var(--accent); animation: pulse 1.6s ease-out infinite;
+    }
+    @keyframes pulse { from { opacity: 1; transform: scale(.8); } to { opacity: 0; transform: scale(1.6); } }
+    @media (max-width: 560px) {
+      .steps { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; }
+      .hotspot { width: 22px; height: 22px; font-size: .7rem; }
+      .zoom-hint { display: none; }
+      .rule-body { padding-top: 2px; }
+    }
+    .zoom-hint { position: absolute; right: 10px; bottom: 10px; font-size: .72rem; color: #fff; background: rgba(0,0,0,.6); padding: 4px 9px; border-radius: 99px; pointer-events: none; }
+
+    .step-panel { display: grid; grid-template-columns: 180px 1fr; gap: 14px; align-items: center; margin-top: 14px; }
+    @media (max-width: 560px) { .step-panel { grid-template-columns: 1fr; } }
+    .step-zoom { border-radius: 10px; overflow: hidden; border: 1px solid #000; background: #0f0f0f; }
+    .step-zoom img { display: block; width: 100%; height: 120px; object-fit: contain; }
+    .step-desc { font-size: .9rem; line-height: 1.6; }
+    .step-desc h4 { margin: 0 0 4px; font-size: .95rem; }
+    .step-desc p { margin: 0; color: var(--muted); }
+    .step-desc p strong { color: var(--text); }
+    .step-nav { display: flex; gap: 8px; margin-top: 10px; }
+    .mini-btn {
+      font: inherit; font-size: .8rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+    }
+    .mini-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .mini-btn:disabled { opacity: .4; cursor: default; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; background: rgba(10,10,10,.88); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 50; cursor: zoom-out; }
+    .lightbox.open { display: flex; animation: fade .2s ease; }
+    .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+    .lightbox .close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.15); color: #fff; font-size: 1.3rem; cursor: pointer; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Submit */
+    .submit-btn {
+      width: 100%; padding: 15px;
+      border: none; border-radius: 12px;
+      background: var(--accent); color: #fff;
+      font: inherit; font-size: 1rem; font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(217,119,87,.3);
+      transition: background .2s, opacity .2s, transform .1s, box-shadow .2s;
+    }
+    .submit-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .submit-btn:active:not(:disabled) { transform: translateY(1px); }
+    .submit-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+    .submit-hint { text-align: center; font-size: .82rem; color: var(--muted); margin-top: 10px; }
+
+    /* Proof card */
+    #proof-card { display: none; text-align: center; animation: pop .35s ease; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+    .proof-inner {
+      border: 2px dashed var(--success-border);
+      background: var(--success-bg);
+      border-radius: 16px;
+      padding: 28px 22px;
+    }
+    .proof-icon { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--success-text); display: grid; place-items: center; }
+    .proof-icon svg { width: 34px; height: 34px; stroke: #fff; stroke-width: 3; fill: none; }
+    .badge {
+      display: inline-block;
+      background: var(--success-text); color: #fff;
+      font-size: .75rem; font-weight: 700; letter-spacing: .06em;
+      padding: 5px 14px; border-radius: 99px; margin-bottom: 10px;
+    }
+    @media (prefers-color-scheme: dark) { .badge, .proof-icon { color: #10261a; } .proof-icon svg { stroke: #10261a; } .badge { color: #10261a; } }
+    .proof-title { font-size: 1.35rem; font-weight: 800; color: var(--success-text); margin: 0 0 18px; }
+    .proof-details {
+      background: var(--card);
+      border: 1px solid var(--success-border);
+      border-radius: 12px;
+      text-align: left;
+      font-size: .93rem;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .proof-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .proof-row:last-child { border-bottom: none; }
+    .proof-row span:first-child { color: var(--muted); }
+    .proof-row span:last-child { font-weight: 600; text-align: right; }
+    .proof-note { font-size: .9rem; color: var(--success-text); font-weight: 600; margin: 0; }
+    .reset-link { display: inline-block; margin-top: 16px; font: inherit; font-size: .86rem; color: var(--muted); background: none; border: none; text-decoration: underline; cursor: pointer; }
+
+    footer { text-align: center; font-size: .8rem; color: var(--muted); margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><circle cx="19" cy="19" r="2"/><circle cx="5" cy="19" r="1.4"/></svg>
+      </div>
+      <span class="eyebrow">Claude Max dùng chung</span>
+      <h1>Cam kết nội quy sử dụng</h1>
+      <p class="subtitle">Điền tên và tích xác nhận toàn bộ quy tắc bên dưới. Sau khi hoàn thành, chụp màn hình kết quả gửi Admin để nhận tài khoản.</p>
+    </header>
+
+    <main class="card">
+      <div id="form-section">
+        <div class="progress-head"><span>Tiến độ xác nhận</span><b id="progress-text">0/4</b></div>
+        <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+        <div class="input-group">
+          <label class="field-label" for="memberName">Tên của bạn (để đặt tên Project)</label>
+          <input type="text" id="memberName" placeholder="VD: Minh Anh" autocomplete="off" />
+          <div class="field-hint">Tên Project của bạn sẽ là: <code id="preview-project">Tên - &lt;dự án&gt;</code></div>
+        </div>
+
+        <div class="rules-list">
+          <!-- Rule 1 -->
+          <div class="rule-item">
+            <label class="rule-head">
+              <input type="checkbox" class="rule-cb" />
+              <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 8"/></svg></span>
+              <span class="rule-text">
+                <span class="rule-title"><span class="rule-num">01</span>Tạo Project riêng cho Claude Code</span>
+                Bắt buộc tạo Project riêng theo cú pháp <code>Tên - &lt;dự án&gt;</code> và làm việc bên trong Project đó.
+              </span>
+            </label>
+            <div class="rule-body">
+              <div class="guide">
+                <p class="guide-title">📍 Hướng dẫn thao tác (bấm từng bước để xem)</p>
+
+                <div class="steps" role="tablist">
+                  <button class="step-btn" role="tab" aria-selected="true" data-step="0"><span class="n">1</span>Mở Projects</button>
+                  <button class="step-btn" role="tab" aria-selected="false" data-step="1"><span class="n">2</span>New project</button>
+                  <button class="step-btn" role="tab" aria-selected="false" data-step="2"><span class="n">3</span>Đặt tên</button>
+                  <button class="step-btn" role="tab" aria-selected="false" data-step="3"><span class="n">4</span>Bắt đầu</button>
+                </div>
+
+                <div class="shot" id="shot" title="Bấm để phóng to">
+                  <img src="assets/new-project-full.webp" alt="Màn hình Projects trong Claude với nút New project và hộp thoại tạo Project" loading="lazy" />
+                  <button class="hotspot" data-step="0" style="left:18.5%;top:13%" aria-label="Bước 1">1</button>
+                  <button class="hotspot" data-step="1" style="left:94%;top:11%" aria-label="Bước 2">2</button>
+                  <button class="hotspot" data-step="2" style="left:46%;top:42%" aria-label="Bước 3">3</button>
+                  <button class="hotspot" data-step="3" style="left:76%;top:89.6%" aria-label="Bước 4">4</button>
+                  <span class="zoom-hint">🔍 Bấm để phóng to</span>
+                </div>
+
+                <div class="step-panel">
+                  <div class="step-zoom"><img id="step-img" src="assets/step-1-projects.webp" alt="" /></div>
+                  <div class="step-desc">
+                    <h4 id="step-title"></h4>
+                    <p id="step-text"></p>
+                    <div class="step-nav">
+                      <button class="mini-btn" id="prevStep">‹ Trước</button>
+                      <button class="mini-btn" id="nextStep">Tiếp ›</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 2 -->
+          <div class="rule-item">
+            <label class="rule-head">
+              <input type="checkbox" class="rule-cb" />
+              <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 8"/></svg></span>
+              <span class="rule-text">
+                <span class="rule-title"><span class="rule-num">02</span>Quy định chọn Model</span>
+                Mức sử dụng tối đa là <strong>Opus 5.5 High</strong> (hầu hết tác vụ Opus đã đáp ứng tốt). Các tác vụ phức tạp vừa và yêu cầu đã rõ ràng thì dùng <strong>Sonnet</strong>.
+              </span>
+            </label>
+            <div class="rule-body">
+              <div class="model-chips">
+                <span class="chip ok"><span class="dot"></span>Opus 5.5 High: tối đa</span>
+                <span class="chip mid"><span class="dot"></span>Sonnet: tác vụ vừa, rõ ràng</span>
+                <span class="chip no"><span class="dot"></span>Fable</span>
+              </div>
+              <div class="highlight-warn">
+                <span>⚠️</span>
+                <span>Tuyệt đối KHÔNG dùng Fable. Do hạn mức reset vào thứ 6, chỉ được phép dùng Fable vào tối thứ 5 (khung 20h đến 2h sáng).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 3 -->
+          <div class="rule-item">
+            <label class="rule-head">
+              <input type="checkbox" class="rule-cb" />
+              <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 8"/></svg></span>
+              <span class="rule-text">
+                <span class="rule-title"><span class="rule-num">03</span>Ý thức dùng chung</span>
+                Tôn trọng hạn mức chung và tuân thủ điều phối của Admin nếu nhóm có dấu hiệu chạm trần giới hạn tuần.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" disabled>Xác nhận &amp; Tạo thẻ cam kết</button>
+        <p class="submit-hint" id="submitHint">Nhập tên và tích đủ 3 quy tắc để tiếp tục</p>
+      </div>
+
+      <div id="proof-card">
+        <div class="proof-inner">
+          <div class="proof-icon"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 8"/></svg></div>
+          <div class="badge">ĐÃ HOÀN THÀNH 3/3 QUY TẮC</div>
+          <div class="proof-title">Xác nhận đồng ý nội quy</div>
+          <div class="proof-details">
+            <div class="proof-row"><span>Thành viên</span><span id="out-name"></span></div>
+            <div class="proof-row"><span>Cú pháp Project bắt buộc</span><span><code id="out-project-code"></code></span></div>
+            <div class="proof-row"><span>Thời gian xác nhận</span><span id="out-time"></span></div>
+            <div class="proof-row"><span>Mã xác thực</span><span id="out-code"></span></div>
+          </div>
+          <p class="proof-note">📸 Hãy chụp màn hình khung này và gửi cho Admin để nhận thông tin đăng nhập.</p>
+        </div>
+        <button class="reset-link" id="resetBtn">Nhập lại thông tin</button>
+      </div>
+    </main>
+
+    <footer>Dùng chung có trách nhiệm, để ai cũng có hạn mức làm việc 🙌</footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ảnh phóng to">
+    <button class="close" aria-label="Đóng">✕</button>
+    <img src="assets/new-project-full.webp" alt="Ảnh hướng dẫn tạo Project phóng to" />
+  </div>
+
+  <script>
+    // ----- Step guide -----
+    const steps = [
+      { img: "assets/step-1-projects.webp", title: "Bước 1: Mở mục Projects",
+        text: "Vào Claude, nhìn sang thanh menu bên trái và bấm chọn mục <strong>Projects</strong>." },
+      { img: "assets/step-2-new-project.webp", title: "Bước 2: Bấm New project",
+        text: "Bấm nút <strong>+ New project</strong> ở góc trên bên phải màn hình." },
+      { img: "assets/step-3-dialog.webp", title: "Bước 3: Đặt tên và tạo",
+        text: "Ở ô <strong>Name</strong>, nhập tên theo cú pháp <code>Tên - &lt;dự án&gt;</code> (VD: <code>Minh Anh - Web Ban Hang</code>) rồi bấm <strong>Create project</strong>." },
+      { img: "assets/step-3-dialog.webp", title: "Bước 4: Làm việc trong Project",
+        text: "Bấm vào Project vừa tạo để mở phiên chat / Claude Code và làm việc bên trong đó." }
+    ];
+    let current = 0;
+    const stepBtns = document.querySelectorAll(".step-btn");
+    const hotspots = document.querySelectorAll(".hotspot");
+    const stepImg = document.getElementById("step-img");
+    const prevBtn = document.getElementById("prevStep");
+    const nextBtn = document.getElementById("nextStep");
+
+    function showStep(i) {
+      current = i;
+      const s = steps[i];
+      stepImg.src = s.img;
+      stepImg.alt = s.title;
+      document.getElementById("step-title").textContent = s.title;
+      document.getElementById("step-text").innerHTML = s.text;
+      stepBtns.forEach((b, j) => b.setAttribute("aria-selected", j === i ? "true" : "false"));
+      hotspots.forEach((h, j) => h.classList.toggle("active", j === i));
+      prevBtn.disabled = i === 0;
+      nextBtn.disabled = i === steps.length - 1;
+    }
+    stepBtns.forEach(b => b.addEventListener("click", () => showStep(+b.dataset.step)));
+    hotspots.forEach(h => h.addEventListener("click", e => { e.stopPropagation(); showStep(+h.dataset.step); }));
+    prevBtn.addEventListener("click", () => current > 0 && showStep(current - 1));
+    nextBtn.addEventListener("click", () => current < steps.length - 1 && showStep(current + 1));
+    showStep(0);
+
+    // ----- Lightbox -----
+    const lightbox = document.getElementById("lightbox");
+    document.getElementById("shot").addEventListener("click", () => lightbox.classList.add("open"));
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+
+    // ----- Form -----
+    const nameInput = document.getElementById("memberName");
+    const checkboxes = document.querySelectorAll(".rule-cb");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitHint = document.getElementById("submitHint");
+    const formSection = document.getElementById("form-section");
+    const proofCard = document.getElementById("proof-card");
+    const previewProject = document.getElementById("preview-project");
+
+    function validate() {
+      const name = nameInput.value.trim();
+      const hasName = name.length >= 2;
+      const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+      checkboxes.forEach(cb => cb.closest(".rule-item").classList.toggle("done", cb.checked));
+      const done = checked + (hasName ? 1 : 0);
+      document.getElementById("progress-text").textContent = done + "/4";
+      document.getElementById("progress-bar").style.width = (done / 4 * 100) + "%";
+      previewProject.textContent = (hasName ? name : "Tên") + " - <dự án>";
+      const ok = hasName && checked === checkboxes.length;
+      submitBtn.disabled = !ok;
+      submitHint.textContent = ok ? "Mọi thứ đã sẵn sàng 🎉" : "Nhập tên và tích đủ 3 quy tắc để tiếp tục";
+    }
+
+    nameInput.addEventListener("input", validate);
+    checkboxes.forEach(cb => cb.addEventListener("change", validate));
+
+    submitBtn.addEventListener("click", () => {
+      const name = nameInput.value.trim();
+      const now = new Date();
+      const timeStr = now.toLocaleString("vi-VN", {
+        hour12: false,
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+      const randomCode = "CLD-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+
+      document.getElementById("out-name").textContent = name;
+      document.getElementById("out-project-code").textContent = `${name} - <tên dự án>`;
+      document.getElementById("out-time").textContent = timeStr;
+      document.getElementById("out-code").textContent = randomCode;
+
+      formSection.style.display = "none";
+      proofCard.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      proofCard.style.display = "none";
+      formSection.style.display = "block";
+    });
+  </script>
+</body>
+</html>
